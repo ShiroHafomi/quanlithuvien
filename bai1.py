@@ -31,36 +31,23 @@ def them_sach_moi():
     )
 #xem sách
 def hien_thi_danh_sach():
-    """Hiển thị tất cả sách dưới dạng bảng đơn giản."""
     print("\n--- DANH SÁCH SÁCH ---")
 
     if not books:
         print("=> [Thông báo] Danh sách sách đang trống.")
         return
-    duong = "-" * 96
-    print(duong)
-    print(
-    f"{'ID':<5}"
-        f"{'Tên sách':<32}"
-        f"{'Tác giả':<25}"
-        f"{'Năm xuất bản':<10}"
-        f"{'Trạng thái':<15}"
-    )
-    print(duong)
+    print("--------------------------------------------------------------------------------")
+    print("ID | Tên sách | Tác giả | Năm xuất bản | Trạng thái")
+    print("--------------------------------------------------------------------------------")
     for book in books:
         if book["is_available"]:
             trang_thai = "Sẵn sàng"
         else:
             trang_thai = "Đã mượn"
-        print(
-            f"{book['id']:<5}"
-            f"{book['title']:<32}"
-            f"{book['author']:<25}"
-            f"{book['year']:<10}"
-            f"{trang_thai:<15}"
-        )
-    print(duong)
-    print(f"Tổng số: {len(books)} cuốn sách.")
+        print(book["id"], " ", book["title"], " ", book["author"], " ", book["year"], " ", trang_thai)
+    print("--------------------------------------------------------------------------------")
+    print("Tổng số:", len(books), "cuốn sách.")
+    
 #Tìm kiếm sách
 def tim_kiem_sach():
     """Tìm sách theo một phần tên sách hoặc tên tác giả."""
