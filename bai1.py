@@ -25,10 +25,7 @@ def them_sach_moi():
             "is_available": True,
         }
     )
-    print(
-        f'=> [Thành công] Đã thêm sách "{title}" '
-        f"vào hệ thống với Mã ID: {book_id}."
-    )
+    print('=> [Thành công] Đã thêm sách "' + title + '" vào hệ thống với Mã ID: ' + str(book_id) + '.')
 #xem sách
 def hien_thi_danh_sach():
     print("\n--- DANH SÁCH SÁCH ---")
@@ -65,23 +62,17 @@ def tim_kiem_sach():
         if tu_khoa_thuong in title_thuong or tu_khoa_thuong in author_thuong:
             ket_qua.append(book)
     if not ket_qua:
-        print(
-            "=> [Thông báo] Không tìm thấy cuốn sách nào "
-            f"phù hợp với từ khóa '{tu_khoa}'."
-        )
+        print("=> [Thông báo] Không tìm thấy cuốn sách nào phù hợp với từ khóa '" + tu_khoa + "'.")
         return
 
-    print(f"[Kết quả tìm kiếm cho từ khóa '{tu_khoa}']:")
+    print("[Kết quả tìm kiếm cho từ khóa '" + tu_khoa + "']:")
 
     for book in ket_qua:
         if book["is_available"]:
             trang_thai = "Sẵn sàng"
         else:
             trang_thai = "Đã mượn"
-        print(
-            f"- ID: {book['id']} | Tên: {book['title']} | "
-            f"Tác giả: {book['author']} | Trạng thái: {trang_thai}"
-        )
+        print("- ID:" + str(book['id']) + " | Tên: " + book['title'] + " | " + "Tác giả:" + book['author'] + "  " + "Trạng thái:" + trang_thai)
 #Menu chính
 def menu_chinh():
     """In menu chính của chương trình."""
